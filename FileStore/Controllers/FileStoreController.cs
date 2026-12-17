@@ -41,5 +41,19 @@ namespace FileStore.Controllers
 
             return File(download.FileData, download.ContenType, download.FileName);
         }
+
+        [HttpDelete("delete")]
+        public async Task<IActionResult> Delete(Guid id)
+        {
+            var delete = await _store.DeleteAsync(id);
+
+            if (!delete)
+            {
+                return StatusCode(404, new { message = "Nincs találat!" });
+            }
+
+            return StatusCode(200, new { message = "Sikeres törlés!" });
+        }
+
     }
 }

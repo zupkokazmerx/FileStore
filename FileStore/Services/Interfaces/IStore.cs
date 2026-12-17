@@ -4,5 +4,6 @@ namespace FileStore.Services.Interfaces
     {
         Task<object> UploadAsync(IFormFile formFile);
         Task<object> DownloadAsync(Guid id);
+        Task<bool> DeleteAsync(Guid id);
     }
 }

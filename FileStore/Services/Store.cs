@@ -51,5 +51,20 @@ namespace FileStore.Services
                 return ex.Message;
             }
         }
+
+        public async Task<bool> DeleteAsync(Guid id)
+        {
+            var file = await _context.Files.FindAsync(id);
+
+            if (file is null)
+            {
+                return false;
+            }
+
+            _context.Files.Remove(file);
+            await _context.SaveChangesAsync();
+
+            return true;
+        }
     }
 }
